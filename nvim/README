@@ -1,0 +1,115 @@
+Warning!
+========
+
+Changing the file structure of the config files may break the configuration.
+Read "Omarchy and Neovim" notes below.
+
+Tips
+====
+
+Apply new configs without closing Neovim with `ZR` or `:restart`.
+
+Check for errors with `:checkhealth [<plugin-name>]`
+
+How Neovim loads config files
+=============================
+
+The default config directory is `~/.config/nvim`. To use another directory launch
+Neovim with `NVIM_APPNAME=<path/to/config> nvim`.
+
+Neovim looks for a `init.lua` file in the config directory. Lua's `require`
+function can load any file that is inside a `lua` directory in the runtimepath.
+Check the runtimepath with `:echo nvim_list_runtime_paths()`.
+
+Neovim automatically loads files in the following directories:
+
+- `plugin/`
+  All `.vim` and `.lua` files inside a `plugin/` directory in the rtp are sourced
+  automatically (in alphabetical order per directory). See `:h load-plugins`.
+
+- `ftplugin/`
+  Same, but are only sourced for buffers matching the filetype of the current buffer.
+  For example: `ftplugin/go.lua` is sourced only for `go` buffers.
+  See https://www.youtube.com/watch?v=F1CQVXA5gf0&list=PLep05UYkc6wTyBe7kPjQFWVXTlhKeQejM&index=5
+
+- `after/`
+  This directory mimics the entire runtime structure (`after/plugin/`,
+  `after/ftplugin/`), but Neovim processes files inside it at the absolute end
+  of startup, after all standard scripts and plugins have loaded. Best for
+  overriding a setting or keymap that a third-party plugin keeps trying to
+  overwrite during startup.
+
+- `lua/plugins/`
+  These directory contains Lazy.nvim plugins. All enabled plugins are
+  automatically loaded by Lazy.nvim. See `/lua/config.lua`
+
+Changing themes with Omarchy
+============================
+
+Omarchy uses LazyVim (don't confuse with Lazy.nvim) to change Neovim's theme
+when changing Omarchy's theme. This configuration does not use LazyVim so some
+tweaks are required to reproduce the functionality.
+
+- `plugins/all-themes.lua`
+  This is an absolute symlink pointing to Omarchy's system configuration. This
+  file is in charge of installing (not loading!) all the Neovim themes required
+  by Omarchy themes. Since it is a symlink themes included in future releases
+  will be automatically installed. I don't newer releases to change the
+  location of this file.
+
+- `plugins/theme.lua`
+  This is a **relative** symlink (can't be absolute because the target file is
+  inside the user's home directory and the user's name might change on other
+  installations). The symlink target file is the file that changes every time
+  the Omarchy theme changes.
+  The target file always include two plugins, the theme itself and LazyVim (which
+  we dont' use), so we need to create `plugins/lazyvim.lua` to disable LazyVim
+  explicitly.
+
+- `plugins/omarchy-theme-hotreload.lua`
+  This is an absolute symlink pointing to Omarchy's system configuration, so it
+  will be updated with newer releases. The file is a Neovim plugin that
+  registers an autocommand that watches changes in `plugins/theme.lua` to
+  trigger a theme change in Neovim whenever the Omarchy theme changes.
+
+- `plugins/lualine-transparent.lua`
+  This is an absolute symlink pointing to Omarchy's system configuration, so it
+  will be updated with newer releases. This is the Lualine plugin customized to
+  be transparent, which actually looks much better.
+
+- `plugin/after/load_theme.lua`
+  Omarchy uses LazyVim to load the theme when opening Neovim, since this
+  configuration does not use LazyVim we created this file to load the correct
+  theme on launch.
+
+- `plugin/after/transparency.lua`
+  This is an absolute symlink pointing to Omarchy's system configuration, so it
+  will be updated with newer releases. This file removes the background color
+  on a bunch of Neovim groups, which is actually pretty important for it to
+  look nice. `plugins/omarchy-theme-hotreload` also calls this file when
+  changing themes.
+
+Learning Resources
+==================
+
+About special directories:
+- `:h starting`
+- `:h runtimepath`
+- `:h standard-path`
+- `:h init.lua`
+- `:h base-directories`
+- `:h slow-start`
+
+About Lua:
+- https://learnxinyminutes.com/lua
+- https://www.lua.org/manual/5.5/
+- https://youtu.be/CuWfgiwI73Q?si=LH_HTvk3EHwJNyjM
+
+About how Lua in Neovim
+- `:h lua-guide`
+- `:h lua-guide-modules`
+- `:=` is a shortcut for `:lua print(...)`
+
+About Neovim
+- `:h` - use `gO` to see sections of the help pages
+- `<leader>sh` - search help with Telescope

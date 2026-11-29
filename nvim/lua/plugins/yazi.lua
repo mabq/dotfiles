@@ -14,7 +14,7 @@ return {
     },
   },
   keys = {
-    { mode = { "n", "v" }, "<leader>oe", "<cmd>Yazi<CR>", desc = "File Explorer" },
+    { mode = { "n", "v" }, "<leader>-", "<cmd>Yazi<CR>", desc = "File Explorer" },
   },
 }
 

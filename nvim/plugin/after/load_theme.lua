@@ -1,5 +1,7 @@
-local function apply_omarchy_theme()
-  local theme_file = vim.fn.expand "~/.local/state/omarchy/current/theme/neovim.lua"
+-- README explains the purpose of this file
+
+local function load_theme()
+  local theme_file = vim.fn.stdpath "config" .. "/lua/plugins/theme.lua"
   if vim.fn.filereadable(theme_file) == 0 then
     return
   end
@@ -22,11 +24,4 @@ local function apply_omarchy_theme()
   end
 end
 
-vim.api.nvim_create_autocmd({ "Signal", "User" }, {
-  pattern = { "SIGUSR1", "LazyReload" },
-  callback = function()
-    vim.schedule(apply_omarchy_theme)
-  end,
-})
-
-apply_omarchy_theme()
+load_theme()

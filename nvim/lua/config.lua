@@ -1,5 +1,24 @@
+-- Mapleaders must be set before loading plugins
+vim.g.mapleader = " "
+vim.g.maplocalleader = "," -- use flash instead to jump
+
+-- Enable new core ui
+--  Adds syntax highlighting to command line.
+--  Review long messages with `g<`.
+--  For more info see, `:h ui2`
+--  Or watch https://www.youtube.com/watch?v=h1sCwi0pNyM
+require("vim._core.ui2").enable {
+  enable = true,
+  msg = {
+    targets = "cmd",
+    cmd = { height = 0.5 },
+    dialog = { height = 0.5 },
+    msg = { height = 0.5, timeout = 4500 },
+    pager = { height = 0.5 },
+  },
+}
+
 -- Bootstrap lazy.nvim in new setups
---  https://lazy.folke.io/installation
 local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
   local lazyrepo = "https://github.com/folke/lazy.nvim.git"
@@ -14,16 +33,13 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
     os.exit(1)
   end
 end
-vim.opt.rtp:prepend(lazypath) -- include in runtimepath so that Neovim also looks for files there
+vim.opt.rtp:prepend(lazypath) -- include lazypath in Neovim's runtimepath
 
 -- Load and configure Lazy.nvim
 require("lazy").setup {
   spec = {
     -- Source all plugins
     { import = "plugins" },
-
-    -- Source theme file
-    -- dofile(vim.fn.expand "~/.local/state/omarchy/current/theme/neovim.lua") or nil,
   },
   change_detection = {
     notify = false, -- do not notify when changes are found
