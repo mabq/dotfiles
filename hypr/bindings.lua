@@ -19,17 +19,17 @@
 --  to scrolling mode don't. For more information see:
 --  https://omarchy.org/manual/monitors/#arranging-multiple-screens
 
--- Delete keybind — `SUPER + W` is enough
+-- Remove duplicated bind — use `SUPER + W`
 hl.unbind "SUPER + Q"
 
--- Move keybind — frequent accidental layout changes reset window sizes
-hl.unbind "SUPER + l"
-o.bind("SUPER + SEMICOLON", "Cycle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
+-- Remove binds for quake workspace
+hl.unbind "SUPER + grave"
+hl.unbind "SUPER + SHIFT + grave"
 
--- New keybind - easier than `SUPER + CTRL + Tab` for super frequent action
+-- New bind that is easier than `SUPER + CTRL + Tab`
 o.bind("SUPER + b", "Back to last workspace", hl.dsp.focus { workspace = "previous_per_monitor" })
 
--- Improve the keybind — do not touch app state when doing a window fullscreen
+-- Inprove existing bins to that it does not change client (app) state
 o.rebind(
   "SUPER + F",
   "Full screen (window)",
@@ -43,7 +43,7 @@ o.rebind(
   }
 )
 
--- Improve the keybind — do not touch window state when doing an app fullscreen
+-- Improve existing bind so that it does not change window state
 o.rebind(
   "SUPER + CTRL + F",
   "Full screen (window content)",
@@ -54,7 +54,7 @@ o.rebind(
   }
 )
 
--- New keybinds — fast column resize
+-- New binds for fast column resize
 o.bind("SUPER + BRACKETRIGHT", "Column resize up", hl.dsp.layout "colresize +conf")
 o.bind("SUPER + BRACKETLEFT", "Column resize down", hl.dsp.layout "colresize -conf")
 
@@ -62,13 +62,13 @@ o.bind("SUPER + BRACKETLEFT", "Column resize down", hl.dsp.layout "colresize -co
 -- Apps
 --------------------------------------------------------------------------------
 
--- Change keybind — I don't use Hey, so take the keymap for iCloud mail
+-- Rebind from Hey to iCloud mail
 o.rebind("SUPER + SHIFT + E", "Email (iCloud)", { webapp = "https://www.icloud.com/mail/" })
 
--- Change keybind — I dont use Signal, so take the easier keybind for Whatsapp
+-- Rebind from Signal to Whatsapp
 o.rebind("SUPER + SHIFT + G", "WhatsApp", { webapp = "https://web.whatsapp.com/", focus = true })
 
--- New keybind — Hex dictation (use the "Parakeet v3" model for english/spanish)
+-- New bind for Hex
 o.bind_hold(
   "SUPER + h",
   "Dictate (Hex)",
@@ -77,8 +77,8 @@ o.bind_hold(
   "/home/mabq/.local/bin/hex dictation stop"
 )
 
--- Change the keybinds — use Flea instead of Files as the default file manager
+-- Rebind from Files to Flea
 o.rebind("SUPER + SHIFT + F", "File manager", { launch = "flea --gui" })
 o.rebind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { launch = 'flea --gui "$(omarchy-cmd-terminal-cwd)"' })
--- Make flea the default file picker
+--  Make flea the default file picker
 o.window("com.thisisgm.flea.picker", { tag = "+floating-window" })

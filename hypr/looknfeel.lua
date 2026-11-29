@@ -4,7 +4,7 @@ hl.config {
   general = {
     layout = "scrolling",
 
-    -- gaps_out = 5,
+    gaps_out = 6,
     -- gaps_in = 4,
   },
 
@@ -34,7 +34,7 @@ hl.animation { leaf = "specialWorkspaceOut", enabled = 0 }
 -- Application transparency the hyprland way
 hl.window_rule {
   match = { class = "foot" },
-  opacity = "0.96 override 0.96 override 0.96 override", -- active inactive fullscreen
+  opacity = "0.95 override 0.95 override 0.95 override", -- active inactive fullscreen
 }
 
 -- No gaps when there's only one visible tiled window (or a maximized one)

@@ -39,7 +39,7 @@ vim.o.scrolloff = 4 -- minimal number of screen lines to keep above and below th
 vim.o.confirm = true -- raise a dialog when trying to quit an unsaved buffer
 
 -- vim.o.colorcolumn = "80" -- colums to highlight
-vim.o.cursorline = true -- whether to highlight cursor line
+vim.o.cursorline = false -- whether to highlight cursor line
 
 vim.o.splitbelow = true -- horizontal splits to the bottom
 vim.o.splitright = true -- vertical splits to the right

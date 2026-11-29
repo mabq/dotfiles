@@ -18,7 +18,6 @@ require("vim._core.ui2").enable {
   },
 }
 
--- Require lua/config.lua
 require "config"
 
 --[[

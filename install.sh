@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # NOTE:
-#  To reset any changes see https://omarchy.org/manual/dotfiles/#resetting-any-changes
+#  If you really screw everything up, you can reset all configs via `omarchy reinstall`
 
 # ------------------------------------------------------------------------------
 # Preferences
@@ -18,6 +18,9 @@ DEFAULT_THEME="last-horizon"
 
 # Default browser
 #  See `/usr/bin/omarchy-default-browser`
+DEFAULT_BROWSER="brave-origin"
+
+# Default font
 DEFAULT_BROWSER="brave-origin"
 
 # ------------------------------------------------------------------------------
@@ -112,7 +115,13 @@ force_link "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
 # Omarchy
 # ------------------------------------------------------------------------------
 
+# Disable hibernation to avoid creating a big swap file
+omarchy hibernation remove
+
 # Set theme
+#  Symlink themes directory
+force_link "$DOTFILES_DIR/omarchy/themes" "$HOME/.config/omarchy/themes"
+#  Set default theme
 omarchy theme set "$DEFAULT_THEME"
 
 # Set background
@@ -130,8 +139,13 @@ fi
 #  recreate default files to include any new upstream changes, and then run the
 #  script to apply our preferences.
 omarchy plugin disable omarchy.menu
-omarchy bar background glassy
+#  opaque|glassy|none|cycle
+omarchy bar background none
 # omarchy bar position right
+
+# System font
+#  Everthing in Omarchy was configured to look great with JetBrainsMono, don't
+#  change it.
 
 # Remove some webapps
 omarchy webapp remove "Hey"
