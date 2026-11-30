@@ -68,7 +68,7 @@ omarchy theme set "$DEFAULT_THEME"
 force_link "$DOTFILES_DIR/omarchy/backgrounds" "$HOME/.config/omarchy/backgrounds"
 #  If you want to set a custom background, include a `default.jpg` for the
 #  desired theme.
-DEFAULT_BACKGROUND="$HOME/.config/omarchy/backgrounds/$DEFAULT_THEME/default.jpg"
+DEFAULT_BACKGROUND="$HOME/.config/omarchy/backgrounds/$DEFAULT_THEME/0-default.jpg"
 if [[ -f "$DEFAULT_BACKGROUND" ]]; then
   omarchy theme bg set "$DEFAULT_BACKGROUND"
 fi
@@ -163,7 +163,6 @@ force_link "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
 # Yazi
 # ------------------------------------------------------------------------------
 omarchy pkg add yazi
-
 force_link "$DOTFILES_DIR/yazi" "$HOME/.config/yazi"
 
 # ------------------------------------------------------------------------------
@@ -172,6 +171,7 @@ force_link "$DOTFILES_DIR/yazi" "$HOME/.config/yazi"
 
 # Hex
 #  Manually download the "Parakeet v3" model for spanish/english recognition.
+#  Enable pasting in the terminal.
 omarchy pkg aur add hex-bin
 if ! hex status >/dev/null 2>&1; then
   hex start

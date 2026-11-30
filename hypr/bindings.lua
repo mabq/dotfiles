@@ -69,13 +69,7 @@ o.rebind("SUPER + SHIFT + E", "Email (iCloud)", { webapp = "https://www.icloud.c
 o.rebind("SUPER + SHIFT + G", "WhatsApp", { webapp = "https://web.whatsapp.com/", focus = true })
 
 -- New bind for Hex
-o.bind_hold(
-  "SUPER + h",
-  "Dictate (Hex)",
-  "/home/mabq/.local/bin/hex dictation start",
-  "Stop dictating (Hex)",
-  "/home/mabq/.local/bin/hex dictation stop"
-)
+o.bind_hold("SUPER + h", "Dictate (Hex)", "hex dictation start", "Stop dictating (Hex)", "hex dictation stop")
 
 -- Rebind from Files to Flea
 o.rebind("SUPER + SHIFT + F", "File manager", { launch = "flea --gui" })
