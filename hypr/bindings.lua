@@ -27,7 +27,7 @@ hl.unbind "SUPER + grave"
 hl.unbind "SUPER + SHIFT + grave"
 
 -- New bind that is easier than `SUPER + CTRL + Tab`
-o.bind("SUPER + b", "Back to last workspace", hl.dsp.focus { workspace = "previous_per_monitor" })
+-- o.bind("SUPER + b", "Back to last workspace", hl.dsp.focus { workspace = "previous_per_monitor" })
 
 -- Inprove existing bins to that it does not change client (app) state
 o.rebind(
