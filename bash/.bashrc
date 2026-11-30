@@ -17,7 +17,9 @@ source "$OMARCHY_PATH/default/bash/rc"
 # ------------------------------------------------------------------------------
 
 # Opencode
-source "$HOME/.opencode_bash_completions"
+if [[ -f "$HOME/.opencode_bash_completions" ]]; then
+  source "$HOME/.opencode_bash_completions"
+fi
 
 # ------------------------------------------------------------------------------
 # Functions
