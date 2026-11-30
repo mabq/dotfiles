@@ -14,13 +14,10 @@ DOTFILES_DIR="$HOME/dotfiles"
 
 # Default theme — use names like `tokyo-night` instead of `Tokyo Night`.
 #  See `/usr/bin/omarchy-theme-set`
-DEFAULT_THEME="last-horizon-shift"
+DEFAULT_THEME="tokyo-night"
 
 # Default browser
 #  See `/usr/bin/omarchy-default-browser`
-DEFAULT_BROWSER="brave-origin"
-
-# Default font
 DEFAULT_BROWSER="brave-origin"
 
 # ------------------------------------------------------------------------------
@@ -54,68 +51,10 @@ force_link() {
 }
 
 # ------------------------------------------------------------------------------
-# Bash
-# ------------------------------------------------------------------------------
-
-#  Symlink specific files
-force_link "$DOTFILES_DIR/bash/.bashrc" "$HOME/.bashrc"
-
-# ------------------------------------------------------------------------------
-# Default browser
-# ------------------------------------------------------------------------------
-
-omarchy install browser "$DEFAULT_BROWSER"
-omarchy default browser "$DEFAULT_BROWSER"
-
-# Install extensions automatically (brave/brave-origin only)
-case "$DEFAULT_BROWSER" in
-"brave" | "brave-origin")
-  sudo mkdir -p "/etc/brave/policies/managed"
-  force_link "$DOTFILES_DIR/brave/extensions.json" /etc/brave/policies/managed/extensions.json
-  ;;
-esac
-
-# ------------------------------------------------------------------------------
-# Hyprland
-# ------------------------------------------------------------------------------
-
-# Replace default files
-#  Do it on a per-file basis, not the whole directory. You can see which files
-#  are sourced in `~/.config/hypr/hyprland.lua`.
-force_link "$DOTFILES_DIR/hypr/autostart.lua" "$HOME/.config/hypr/autostart.lua"
-force_link "$DOTFILES_DIR/hypr/bindings.lua" "$HOME/.config/hypr/bindings.lua"
-force_link "$DOTFILES_DIR/hypr/input.lua" "$HOME/.config/hypr/input.lua"
-force_link "$DOTFILES_DIR/hypr/looknfeel.lua" "$HOME/.config/hypr/looknfeel.lua"
-force_link "$DOTFILES_DIR/hypr/monitors.lua" "$HOME/.config/hypr/monitors.lua"
-
-# ------------------------------------------------------------------------------
-# Keyd
-# ------------------------------------------------------------------------------
-
-omarchy pkg add keyd
-
-force_link "$DOTFILES_DIR/keyd" /etc/keyd
-
-if ! systemctl is-enabled --quiet "keyd.service"; then
-  sudo systemctl enable "keyd.service"
-  echo "Enabled keyd service"
-fi
-if ! systemctl is-active --quiet "keyd.service"; then
-  sudo systemctl start "keyd.service"
-  echo "Started keyd service"
-fi
-
-# ------------------------------------------------------------------------------
-# Neovim
-# ------------------------------------------------------------------------------
-
-force_link "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
-
-# ------------------------------------------------------------------------------
 # Omarchy
 # ------------------------------------------------------------------------------
 
-# Disable hibernation to avoid creating a big swap file
+# Disable hibernation to avoid accidental creation of big swap file
 omarchy hibernation remove
 
 # Set theme
@@ -163,6 +102,64 @@ omarchy webapp remove "Google Contacts"
 # omarchy webapp install "<name>" "<url>" "<icon-url>"
 
 # ------------------------------------------------------------------------------
+# Hyprland
+# ------------------------------------------------------------------------------
+
+# Replace default files
+#  Do it on a per-file basis, not the whole directory. You can see which files
+#  are sourced in `~/.config/hypr/hyprland.lua`.
+force_link "$DOTFILES_DIR/hypr/autostart.lua" "$HOME/.config/hypr/autostart.lua"
+force_link "$DOTFILES_DIR/hypr/bindings.lua" "$HOME/.config/hypr/bindings.lua"
+force_link "$DOTFILES_DIR/hypr/input.lua" "$HOME/.config/hypr/input.lua"
+force_link "$DOTFILES_DIR/hypr/looknfeel.lua" "$HOME/.config/hypr/looknfeel.lua"
+force_link "$DOTFILES_DIR/hypr/monitors.lua" "$HOME/.config/hypr/monitors.lua"
+
+# ------------------------------------------------------------------------------
+# Default browser
+# ------------------------------------------------------------------------------
+
+omarchy install browser "$DEFAULT_BROWSER"
+omarchy default browser "$DEFAULT_BROWSER"
+
+# Install extensions automatically (brave/brave-origin only)
+case "$DEFAULT_BROWSER" in
+"brave" | "brave-origin")
+  sudo mkdir -p "/etc/brave/policies/managed"
+  force_link "$DOTFILES_DIR/brave/extensions.json" /etc/brave/policies/managed/extensions.json
+  ;;
+esac
+
+# ------------------------------------------------------------------------------
+# Keyd
+# ------------------------------------------------------------------------------
+
+omarchy pkg add keyd
+
+force_link "$DOTFILES_DIR/keyd" /etc/keyd
+
+if ! systemctl is-enabled --quiet "keyd.service"; then
+  sudo systemctl enable "keyd.service"
+  echo "Enabled keyd service"
+fi
+if ! systemctl is-active --quiet "keyd.service"; then
+  sudo systemctl start "keyd.service"
+  echo "Started keyd service"
+fi
+
+# ------------------------------------------------------------------------------
+# Bash
+# ------------------------------------------------------------------------------
+
+#  Symlink specific files
+force_link "$DOTFILES_DIR/bash/.bashrc" "$HOME/.bashrc"
+
+# ------------------------------------------------------------------------------
+# Neovim
+# ------------------------------------------------------------------------------
+
+force_link "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
+
+# ------------------------------------------------------------------------------
 # Yazi
 # ------------------------------------------------------------------------------
 omarchy pkg add yazi
@@ -170,13 +167,12 @@ omarchy pkg add yazi
 force_link "$DOTFILES_DIR/yazi" "$HOME/.config/yazi"
 
 # ------------------------------------------------------------------------------
-# Install packages that don't require config files
+# Install other packages that don't require config files
 # ------------------------------------------------------------------------------
 
 # Hex
-#  NOTE: manually download the "Parakeet v3" model for spanish/english recognition
+#  Manually download the "Parakeet v3" model for spanish/english recognition.
 omarchy pkg aur add hex-bin
-
 if ! hex status >/dev/null 2>&1; then
   hex start
 fi
@@ -193,6 +189,9 @@ omarchy install service dropbox
 
 # Tailscale
 omarchy install service tailscale
+
+# qBittorrent
+omarchy pkg add qbittorrent
 
 # ------------------------------------------------------------------------------
 # Remove some packages
