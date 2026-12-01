@@ -15,7 +15,7 @@ hl.config {
   },
 
   decoration = {
-    rounding = 5,
+    rounding = 1,
   },
 
   scrolling = {
@@ -48,5 +48,5 @@ hl.animation { leaf = "specialWorkspaceOut", enabled = 0 }
 -- Application transparency the hyprland way
 hl.window_rule {
   match = { class = "foot" },
-  opacity = "0.90 override 0.90 override 0.90 override", -- active inactive fullscreen
+  opacity = "0.97 override 0.97 override 0.97 override", -- active inactive fullscreen
 }
