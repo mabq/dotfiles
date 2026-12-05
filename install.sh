@@ -18,7 +18,7 @@ DEFAULT_THEME="tokyo-night"
 
 # Default browser
 #  See `/usr/bin/omarchy-default-browser`
-DEFAULT_BROWSER="brave-origin"
+# DEFAULT_BROWSER="brave-origin"
 
 # ------------------------------------------------------------------------------
 # Utility functions
@@ -118,16 +118,16 @@ force_link "$DOTFILES_DIR/hypr/monitors.lua" "$HOME/.config/hypr/monitors.lua"
 # Default browser
 # ------------------------------------------------------------------------------
 
-omarchy install browser "$DEFAULT_BROWSER"
-omarchy default browser "$DEFAULT_BROWSER"
+# omarchy install browser "$DEFAULT_BROWSER"
+# omarchy default browser "$DEFAULT_BROWSER"
 
 # Install extensions automatically (brave/brave-origin only)
-case "$DEFAULT_BROWSER" in
-"brave" | "brave-origin")
-  sudo mkdir -p "/etc/brave/policies/managed"
-  force_link "$DOTFILES_DIR/brave/extensions.json" /etc/brave/policies/managed/extensions.json
-  ;;
-esac
+# case "$DEFAULT_BROWSER" in
+# "brave" | "brave-origin")
+#   sudo mkdir -p "/etc/brave/policies/managed"
+#   force_link "$DOTFILES_DIR/brave/extensions.json" /etc/brave/policies/managed/extensions.json
+#   ;;
+# esac
 
 # ------------------------------------------------------------------------------
 # Keyd
