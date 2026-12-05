@@ -26,8 +26,8 @@ hl.unbind "SUPER + Q"
 hl.unbind "SUPER + grave"
 hl.unbind "SUPER + SHIFT + grave"
 
--- New bind that is easier than `SUPER + CTRL + Tab`
--- o.bind("SUPER + b", "Back to last workspace", hl.dsp.focus { workspace = "previous_per_monitor" })
+-- New bind,  easier than `SUPER + CTRL + Tab`
+o.bind("SUPER + p", "Previous workspace", hl.dsp.focus { workspace = "previous_per_monitor" })
 
 -- Inprove existing bins to that it does not change client (app) state
 o.rebind(
@@ -70,9 +70,3 @@ o.rebind("SUPER + SHIFT + G", "WhatsApp", { webapp = "https://web.whatsapp.com/"
 
 -- New bind for Hex
 o.bind_hold("SUPER + h", "Dictate (Hex)", "hex dictation start", "Stop dictating (Hex)", "hex dictation stop")
-
--- Rebind from Files to Flea
-o.rebind("SUPER + SHIFT + F", "File manager", { launch = "flea --gui" })
-o.rebind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { launch = 'flea --gui "$(omarchy-cmd-terminal-cwd)"' })
---  Make flea the default file picker
-o.window("com.thisisgm.flea.picker", { tag = "+floating-window" })

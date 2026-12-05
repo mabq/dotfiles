@@ -169,7 +169,7 @@ force_link "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
 # ------------------------------------------------------------------------------
 # Yazi
 # ------------------------------------------------------------------------------
-omarchy pkg add yazi
+omarchy pkg add yazi 7zip resvg
 force_link "$DOTFILES_DIR/yazi" "$HOME/.config/yazi"
 
 # ------------------------------------------------------------------------------

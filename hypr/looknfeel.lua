@@ -6,12 +6,12 @@ hl.config {
 
     border_size = 2,
 
-    gaps_out = 6,
+    gaps_out = 2,
     gaps_in = 3,
   },
 
   binds = {
-    workspace_back_and_forth = true,
+    -- workspace_back_and_forth = true,
   },
 
   decoration = {
